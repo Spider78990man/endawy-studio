@@ -6,35 +6,49 @@
 <title>EnDaWy STUDIO | TEAM EnD</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1f3a;--paper:#fff;--ink:#14213d;--dim:#55617a;--gold:#a8842c;--line:#dfe3eb}
+:root{--bg:#07111f;--card:#0e1c31;--ink:#eef2f8;--dim:#9fadc4;--gold:#d5ad55;--line:#ffffff17;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif}
-.wrap{width:min(1000px,90%);margin:auto}
-.top{background:var(--navy);color:#fff}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #ffffff26;gap:12px}
-nav b{font-size:20px;direction:ltr}
-select{font:inherit;background:var(--navy);color:#fff;border:1px solid #ffffff55;border-radius:4px;padding:4px 10px}
-header{padding:80px 0;text-align:center}
-h1{font-size:clamp(36px,7vw,62px);direction:ltr}
-header p{max-width:640px;margin:14px auto 32px;color:#ced6e6;font-size:20px}
-.btn{display:inline-block;background:var(--gold);color:#fff;padding:13px 40px;border-radius:4px;text-decoration:none;font-weight:700}
-.btn:hover{filter:brightness(1.12)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.8 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+.wrap{width:min(1040px,90%);margin:auto}
+.bar{position:sticky;top:0;z-index:5;background:#07111fe8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px}
+nav b{font-size:20px;direction:ltr;letter-spacing:.03em}
+nav b::before{content:"";display:inline-block;width:10px;height:10px;background:var(--gold);margin-right:10px;transform:rotate(45deg)}
+select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
+header{padding:96px 0 40px;text-align:center;background:radial-gradient(70% 70% at 50% 0,#1b3762,transparent)}
+h1{font-size:clamp(40px,8vw,80px);line-height:1.15;direction:ltr}
+header p{max-width:620px;margin:18px auto 34px;color:var(--dim);font-size:21px}
+.btn{display:inline-block;background:var(--gold);color:#17110a;padding:14px 46px;border-radius:10px;text-decoration:none;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #d5ad5540}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-small{display:block;margin-top:14px;color:#aab5cb}
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-h2{font-size:28px;margin-bottom:20px;border-inline-start:4px solid var(--gold);padding-inline-start:14px}
-dl div{display:grid;grid-template-columns:240px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
-dt{font-weight:700}dd{color:var(--dim)}
-ol{padding-inline-start:24px}li{margin:8px 0}
-footer{background:var(--navy);color:#ced6e6;text-align:center;padding:28px}
-@media(max-width:620px){dl div{grid-template-columns:1fr;gap:2px}}
+small{display:block;margin-top:14px;color:var(--dim)}
+.eq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:110px;margin-top:48px;direction:ltr;overflow:hidden}
+.eq i{flex:0 0 6px;border-radius:4px;background:linear-gradient(var(--gold),#d5ad5515);animation:eq 1.8s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.eq i{transform-origin:bottom}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none}}
+section{padding:72px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font-size:30px;margin-bottom:28px;text-align:center}
+h2::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin:10px auto 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+dl div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;transition:border-color .2s}
+dl div:hover{border-color:var(--gold)}
+dt{font-weight:700;font-size:21px;color:var(--gold);margin-bottom:6px}dd{color:var(--dim)}
+#join{text-align:center}#join p{justify-content:center;color:var(--dim)}
+ol{list-style:none;counter-reset:s;max-width:720px;margin:auto}
+li{counter-increment:s;display:flex;gap:18px;align-items:flex-start;background:var(--card);border-radius:14px;padding:18px 22px;margin:12px 0}
+li::before{content:counter(s);flex:0 0 34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:var(--gold);color:#17110a;font-weight:700}
+footer{color:var(--dim);text-align:center;padding:36px}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap">
+<div class="bar"><div class="wrap">
 <nav><b>TEAM EnD</b><select id="lang" aria-label="Language"></select></nav>
-<header><h1>EnDaWy STUDIO</h1><p data-i="0"></p><a class="btn dl" data-i="1" href="#"></a><small data-i="2"></small></header>
 </div></div>
+<div class="wrap">
+<header><h1>EnDaWy STUDIO</h1><p data-i="0"></p><a class="btn dl" data-i="1" href="#"></a><small data-i="2"></small><div class="eq" aria-hidden="true"></div></header>
+</div>
 <main class="wrap">
 <section><h2 data-i="3"></h2><dl>
 <div><dt data-i="4"></dt><dd data-i="5"></dd></div>
@@ -88,6 +102,12 @@ let saved; try { saved = localStorage.lang; } catch (e) {}
 const nav = navigator.language.slice(0, 2);
 setLang(L[saved] ? saved : L[nav] ? nav : 'en');
 document.querySelector('.dl').href = DOWNLOAD_URL;
+const eq = document.querySelector('.eq');
+for (let n = 0; n < 48; n++) {
+  const b = eq.appendChild(document.createElement('i'));
+  b.style.height = 25 + Math.sin(Math.PI * n / 47) * 75 + '%';
+  b.style.animationDelay = -(n * 7 % 18) / 10 + 's';
+}
 </script>
 </body>
 </html>
